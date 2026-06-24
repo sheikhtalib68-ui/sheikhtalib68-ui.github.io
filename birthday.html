@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday! ✨</title>
+    <title>Happy Birthday Gabloo! ✨</title>
     <style>
         body {
-            background: linear-gradient(135deg, #ffe6e6, #ffb3d9);
+            background: linear-gradient(135deg, #87CEEB, #4A90E2, #00B4D8);
             font-family: 'Arial', sans-serif;
             text-align: center;
             overflow: hidden;
@@ -19,69 +19,81 @@
         }
         .container {
             z-index: 10;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             max-width: 85%;
             animation: popIn 1s ease-out;
         }
         h1 {
-            color: #ff3377;
-            font-size: 2.5rem;
+            color: #0066cc;
+            font-size: 2.8rem;
             margin-bottom: 10px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: bold;
         }
         p {
-            color: #555;
-            font-size: 1.2rem;
+            color: #333;
+            font-size: 1.1rem;
             line-height: 1.6;
         }
-        /* Cake aur Candle Styling */
+        .instruction {
+            color: #0066cc;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        /* Cake Styling */
         .cake {
-            width: 120px;
-            height: 90px;
-            background: #ff66a3;
+            width: 140px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
             border-radius: 10px 10px 0 0;
             position: relative;
-            margin: 20px auto;
-            box-shadow: inset 0 10px 0 #ff3385;
+            margin: 30px auto;
+            box-shadow: inset 0 10px 0 #FF8C00, 0 5px 15px rgba(0,0,0,0.2);
         }
         .cake::before {
             content: "";
             position: absolute;
-            width: 120px;
-            height: 20px;
-            background: #fff;
-            top: 25px;
+            width: 140px;
+            height: 25px;
+            background: linear-gradient(180deg, #FF6B9D, #FF1493);
+            top: 20px;
             left: 0;
             border-radius: 10px;
         }
         .candle {
-            width: 12px;
-            height: 40px;
-            background: #66ccff;
+            width: 14px;
+            height: 45px;
+            background: #FFD700;
             position: absolute;
-            top: -40px;
-            left: 54px;
+            top: -45px;
+            left: 63px;
             border-radius: 4px;
             cursor: pointer;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .candle:hover {
+            transform: scale(1.1);
         }
         .flame {
-            width: 16px;
-            height: 25px;
-            background: #ffcc00;
+            width: 18px;
+            height: 28px;
+            background: linear-gradient(180deg, #ffcc00, #FF6347);
             border-radius: 50% 50% 20% 20%;
             position: absolute;
-            top: -22px;
+            top: -25px;
             left: -2px;
-            box-shadow: 0 0 10px #ffcc00;
+            box-shadow: 0 0 15px #ffcc00, 0 0 25px rgba(255, 204, 0, 0.5);
             animation: flicker 0.1s infinite alternate;
         }
         /* Animation Effects */
         @keyframes flicker {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.1); }
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.15) rotate(1deg); }
         }
         @keyframes popIn {
             0% { transform: scale(0); opacity: 0; }
@@ -89,63 +101,102 @@
         }
         /* Balloon Animation */
         .balloon {
-            position: absolute;
+            position: fixed;
             width: 50px;
             height: 65px;
-            border-radius: 50%;
+            border-radius: 50% 50% 50% 45%;
             bottom: -100px;
-            animation: floatUp 6s infinite linear;
-            opacity: 0.7;
+            animation: floatUp 7s infinite linear;
+            opacity: 0.8;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .balloon::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: rgba(0,0,0,0.1);
+            left: 50%;
+            top: 65px;
+            transform: translateX(-50%);
         }
         @keyframes floatUp {
-            0% { bottom: -100px; transform: translateX(0); }
-            50% { transform: translateX(30px); }
-            100% { bottom: 105vh; transform: translateX(-30px); }
+            0% { bottom: -100px; transform: translateX(0) scale(1); opacity: 0.8; }
+            10% { opacity: 1; }
+            50% { transform: translateX(40px) scale(1); }
+            90% { opacity: 0.8; }
+            100% { bottom: 110vh; transform: translateX(-40px) scale(0.8); opacity: 0; }
+        }
+        .wish-message {
+            display: none;
+            color: #0066cc;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Yahan aap unka naam tabdeel kar sakti hain -->
-        <h1>✨ Happy Birthday! ✨</h1>
+        <h1>✨ Happy Birthday Gabloo! ✨</h1>
+        
         <div class="cake">
             <div class="candle" id="candle" onclick="blowCandle()">
                 <div class="flame" id="flame"></div>
             </div>
         </div>
-        <p><b>🕯️ Candle par click kar ke wish maangey aur isay bujhayein!</b></p>
-        <hr style="border: 0; border-top: 1px solid #ffb3d9; margin: 20px 0;">
         
-        <!-- Aap ki Special Wish lines -->
-        <p style="font-style: italic; font-weight: bold; color: #ff3377;">
-            "Allah aap ki zindagi ko hamesha khushiyon, kamyaabiyon aur phoolon jaisi khubsurati se bhar day. May all your dreams come true! 🌸✨"
+        <p class="instruction">🕯️ Touch the candle and make a wish!</p>
+        
+        <div class="wish-message" id="wishMessage">
+            🎉 HAPPY BIRTHDAY GABLOO! 🎉
+        </div>
+        
+        <hr style="border: 0; border-top: 2px solid #0066cc; margin: 20px 0;">
+        
+        <p style="font-style: italic; font-weight: bold; color: #0066cc; font-size: 1.1rem;">
+            "May all your dreams come true! Wishing you a year filled with amazing adventures, success, and endless happiness! 🌟"
         </p>
-        <p style="font-size: 0.9rem; color: #888;">With love, <br><b>Bestie</b></p>
+        <p style="font-size: 0.95rem; color: #666;">With lots of love! 💙</p>
     </div>
 
     <script>
         // Candle bujhane ka function
         function blowCandle() {
             const flame = document.getElementById('flame');
+            const wishMessage = document.getElementById('wishMessage');
             if (flame) {
                 flame.style.display = 'none';
-                alert("✨ Wish status: Sent to the stars! May your year be amazing! 🎉🎂");
+                wishMessage.style.display = 'block';
+                // Confetti effect ke baad alert
+                setTimeout(() => {
+                    alert("🎊 Your wish has been sent to the stars! May all your dreams come true, Gabloo! 🌟");
+                }, 500);
             }
         }
 
         // Automatic Balloons generate karne ke liye
         function createBalloon() {
-            const colors = ['#ff4d4d', '#ff99cc', '#33ccff', '#99ff33', '#ffcc00'];
+            const colors = ['#FF6B9D', '#00B4D8', '#4A90E2', '#00D9FF', '#87CEEB', '#1E90FF', '#00CED1'];
             const balloon = document.createElement('div');
             balloon.classList.add('balloon');
             balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
             balloon.style.left = Math.random() * 100 + 'vw';
-            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            balloon.style.animationDuration = (Math.random() * 3 + 6) + 's';
             document.body.appendChild(balloon);
-            setTimeout(() => balloon.remove(), 7000);
+            setTimeout(() => balloon.remove(), 10000);
         }
-        setInterval(createBalloon, 400);
+        // Balloons create kren har 300ms mein
+        setInterval(createBalloon, 300);
+        
+        // Page load par pehla balloon immediately banao
+        createBalloon();
     </script>
 </body>
 </html>
