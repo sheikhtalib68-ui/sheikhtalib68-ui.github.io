@@ -1,151 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday! ✨</title>
-    <style>
-        body {
-            background: linear-gradient(135deg, #ffe6e6, #ffb3d9);
-            font-family: 'Arial', sans-serif;
-            text-align: center;
-            overflow: hidden;
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-        .container {
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            max-width: 85%;
-            animation: popIn 1s ease-out;
-        }
-        h1 {
-            color: #ff3377;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-        }
-        p {
-            color: #555;
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
-        /* Cake aur Candle Styling */
-        .cake {
-            width: 120px;
-            height: 90px;
-            background: #ff66a3;
-            border-radius: 10px 10px 0 0;
-            position: relative;
-            margin: 20px auto;
-            box-shadow: inset 0 10px 0 #ff3385;
-        }
-        .cake::before {
-            content: "";
-            position: absolute;
-            width: 120px;
-            height: 20px;
-            background: #fff;
-            top: 25px;
-            left: 0;
-            border-radius: 10px;
-        }
-        .candle {
-            width: 12px;
-            height: 40px;
-            background: #66ccff;
-            position: absolute;
-            top: -40px;
-            left: 54px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .flame {
-            width: 16px;
-            height: 25px;
-            background: #ffcc00;
-            border-radius: 50% 50% 20% 20%;
-            position: absolute;
-            top: -22px;
-            left: -2px;
-            box-shadow: 0 0 10px #ffcc00;
-            animation: flicker 0.1s infinite alternate;
-        }
-        /* Animation Effects */
-        @keyframes flicker {
-            0% { transform: scale(1); }
-            100% { transform: scale(1.1); }
-        }
-        @keyframes popIn {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        /* Balloon Animation */
-        .balloon {
-            position: absolute;
-            width: 50px;
-            height: 65px;
-            border-radius: 50%;
-            bottom: -100px;
-            animation: floatUp 6s infinite linear;
-            opacity: 0.7;
-        }
-        @keyframes floatUp {
-            0% { bottom: -100px; transform: translateX(0); }
-            50% { transform: translateX(30px); }
-            100% { bottom: 105vh; transform: translateX(-30px); }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year Jan</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 15px;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0b192c 0%, #163a5f 35%, #2b6cb0 70%, #63b3ed 100%);
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Background Hearts */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255, 255, 255, 0.32);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* Glassmorphism Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      width: 100%;
+      padding: 45px 28px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 15, 40, 0.35);
+      animation: fadeIn 1.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .title {
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, #ffffff, #dbeafe, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+    }
+
+    .message {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.9;
+      color: #f0f9ff;
+      margin: 0 auto 22px;
+      max-width: 620px;
+    }
+
+    .hearts-row {
+      font-size: 1.9rem;
+      margin: 18px 0 22px;
+      letter-spacing: 10px;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+    }
+
+    .subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.1rem, 8.5vw, 4.8rem);
+      color: #e0f2fe;
+      text-shadow: 0 0 22px rgba(147, 197, 253, 0.9), 0 0 40px rgba(255, 255, 255, 0.5);
+      margin-top: 12px;
+      line-height: 1.2;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.5px;
+    }
+
+    /* Click Burst Hearts */
+    .click-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.6rem;
+      z-index: 999;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.3);
+        opacity: 0;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Yahan aap unka naam tabdeel kar sakti hain -->
-        <h1>✨ Happy Birthday! ✨</h1>
-        <div class="cake">
-            <div class="candle" id="candle" onclick="blowCandle()">
-                <div class="flame" id="flame"></div>
-            </div>
-        </div>
-        <p><b>🕯️ Candle par click kar ke wish maangey aur isay bujhayein!</b></p>
-        <hr style="border: 0; border-top: 1px solid #ffb3d9; margin: 20px 0;">
-        
-        <!-- Aap ki Special Wish lines -->
-        <p style="font-style: italic; font-weight: bold; color: #ff3377;">
-            "Allah aap ki zindagi ko hamesha khushiyon, kamyaabiyon aur phoolon jaisi khubsurati se bhar day. May all your dreams come true! 🌸✨"
-        </p>
-        <p style="font-size: 0.9rem; color: #888;">With love, <br><b>Bestie</b></p>
-    </div>
+  <div class="floating-hearts" id="floatingHearts"></div>
 
-    <script>
-        // Candle bujhane ka function
-        function blowCandle() {
-            const flame = document.getElementById('flame');
-            if (flame) {
-                flame.style.display = 'none';
-                alert("✨ Wish status: Sent to the stars! May your year be amazing! 🎉🎂");
-            }
-        }
+  <div class="card">
+    <h1 class="title">Happy New Year</h1>
 
-        // Automatic Balloons generate karne ke liye
-        function createBalloon() {
-            const colors = ['#ff4d4d', '#ff99cc', '#33ccff', '#99ff33', '#ffcc00'];
-            const balloon = document.createElement('div');
-            balloon.classList.add('balloon');
-            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.left = Math.random() * 100 + 'vw';
-            balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
-            document.body.appendChild(balloon);
-            setTimeout(() => balloon.remove(), 7000);
-        }
-        setInterval(createBalloon, 400);
-    </script>
+    <p class="message">
+      Bht sare log is sall ay kuch ruky or kuch chly gay,<br />
+      ap unexpected ay or dill main aik khas jgha bna liii waha kbi koi or ni hoga,<br />
+      pta kbi kbi suochti ALLAH pk ne apko mere lea special bhja<br />
+      os cheez se nikaly or khush krne k lea...........
+    </p>
+
+    <div class="hearts-row">❤️ ❤️ ❤️ ❤️ ❤️</div>
+
+    <p class="message">
+      ALLAH PAK ap k lea ya naya sall bht lucky ho,<br />
+      apki sari wishes pori hon, health wealth uncountable ho,<br />
+      tours pr jain, bikes bhi lein or ghr walo k pass bhi hon<br />
+      or sb se zorori jaha bhi rhy khush rhy hansty muskraty<br />
+      kbi koi preshni tension na ho kisi bhi wja se ameeen ...
+    </p>
+
+    <div class="subtitle">Happy New Year Jan</div>
+
+    <div class="hint">(Tap anywhere for hearts ✨)</div>
+  </div>
+
+  <script>
+    // Generate more floating background hearts
+    const container = document.getElementById('floatingHearts');
+    const heartSymbols = ['❤️', '💙', '🤍', '💖', '✨'];
+
+    for (let i = 0; i < 55; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'bg-heart';
+      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
+      heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+      heart.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(heart);
+    }
+
+    // Burst hearts on tap/click anywhere
+    document.addEventListener('click', (e) => {
+      for (let i = 0; i < 10; i++) {
+        const h = document.createElement('div');
+        h.className = 'click-heart';
+        h.textContent = ['❤️', '💙', '💖', '🤍'][Math.floor(Math.random() * 4)];
+        h.style.left = e.clientX + 'px';
+        h.style.top = e.clientY + 'px';
+        const angle = (Math.PI * 2 * i) / 10;
+        const dist = Math.random() * 75 + 40;
+        h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--ty', Math.sin(angle) * dist - 30 + 'px');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      }
+    });
+  </script>
 </body>
 </html>
